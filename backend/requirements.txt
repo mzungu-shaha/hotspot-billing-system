@@ -1,0 +1,27 @@
+# Flask and extensions
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.5
+Flask-CORS==4.0.0
+Flask-JWT-Extended==4.6.0
+
+# Database
+PyMySQL==1.1.0
+mysqlclient==2.2.0
+SQLAlchemy==2.0.23
+
+# MikroTik API
+librouteros==3.2.1
+routeros-client==0.1.2
+
+# M-Pesa/Daraja API
+requests==2.31.0
+urllib3==2.1.0
+
+# Security
+python-dotenv==1.0.0
+bcrypt==4.1.1
+
+# Utilities
+python-dateutil==2.8.2
+gunicorn==21.2.0

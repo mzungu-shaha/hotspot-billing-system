@@ -1,87 +1,64 @@
-# Active Context: Next.js Starter Template
+# Active Context: MikroTik Hotspot Billing System
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ Implementation Complete - Migrated to Next.js API Routes
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+The MikroTik Hotspot Billing System has been converted from Flask to Next.js API routes for simpler deployment. The system now runs entirely within Next.js.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Convert Flask backend to Next.js API routes
+- [x] Add npm dependencies (mysql2, bcryptjs, jsonwebtoken)
+- [x] Create database utility (src/lib/db.ts) with MySQL connection
+- [x] Create auth utility (src/lib/auth.ts) with JWT handling
+- [x] Convert auth routes to Next.js API
+- [x] Convert admin dashboard, users, payments routes
+- [x] Convert packages routes to Next.js API
+- [x] Convert M-Pesa routes to Next.js API
+- [x] Create .env.example template
 
 ## Current Structure
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+### Frontend (`/src`)
+| File/Directory | Purpose |
+|----------------|---------|
+| `lib/db.ts` | MySQL database connection |
+| `lib/auth.ts` | JWT authentication utilities |
+| `app/api/auth/login/route.ts` | Admin login endpoint |
+| `app/api/admin/dashboard/route.ts` | Dashboard metrics |
+| `app/api/admin/users/route.ts` | User management |
+| `app/api/admin/payments/route.ts` | Payment history |
+| `app/api/admin/init/route.ts` | Database initialization |
+| `app/api/packages/route.ts` | Package CRUD |
+| `app/api/mpesa/route.ts` | M-Pesa payment initiation |
 
-## Current Focus
+### Backend (Removed)
+The Flask backend has been removed. All functionality is now in Next.js API routes.
 
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+### Environment Variables Required
 ```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=hotspot_billing
+JWT_SECRET=your-secret-key
+MPESA_CONSUMER_KEY=your_key
+MPESA_CONSUMER_SECRET=your_secret
+MPESA_PASSKEY=your_passkey
 ```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| Initial | Created MikroTik Hotspot Billing System with Flask backend |
+| Latest | Converted Flask backend to Next.js API routes for easier deployment |
+
+## Deployment Notes
+
+1. Create a MySQL database and configure environment variables
+2. Run `/api/admin/init` to create tables and default admin
+3. Default admin: username=`admin`, password=`admin123`
+4. Deploy to Kilo - no separate backend server needed
