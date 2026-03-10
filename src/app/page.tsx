@@ -11,8 +11,15 @@ interface Package {
   mikrotik_profile: string;
 }
 
+// Default packages to show when API is unavailable
+const defaultPackages: Package[] = [
+  { id: 1, name: '1 Hour', description: 'Quick access', price: 50, duration_minutes: 60, mikrotik_profile: 'default' },
+  { id: 2, name: '24 Hours', description: 'Full day access', price: 200, duration_minutes: 1440, mikrotik_profile: 'default' },
+  { id: 3, name: '7 Days', description: 'Weekly plan', price: 1000, duration_minutes: 10080, mikrotik_profile: 'default' },
+];
+
 export default function Home() {
-  const [packages, setPackages] = useState<Package[]>([]);
+  const [packages, setPackages] = useState<Package[]>(defaultPackages);
   const [phoneNumber, setPhoneNumber] = useState('');
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
   const [loading, setLoading] = useState(false);
@@ -26,13 +33,20 @@ export default function Home() {
 
   const fetchPackages = async () => {
     try {
-      const response = await fetch('/api/packages');
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+      
+      const response = await fetch('/api/packages', { signal: controller.signal });
+      clearTimeout(timeoutId);
+      
       const data = await response.json();
-      if (data.packages) {
+      if (data.packages && data.packages.length > 0) {
         setPackages(data.packages);
       }
+      // If API fails or returns empty, we keep default packages
     } catch (error) {
       console.error('Error fetching packages:', error);
+      // Keep default packages - no need to show error
     }
   };
 

@@ -17,6 +17,7 @@ The MikroTik Hotspot Billing System has been converted from Flask to Next.js API
 - [x] Convert packages routes to Next.js API
 - [x] Convert M-Pesa routes to Next.js API
 - [x] Create .env.example template
+- [x] Fix preview infinite loading - add default packages and timeout
 
 ## Current Structure
 
