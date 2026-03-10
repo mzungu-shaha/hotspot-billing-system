@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: 'Database initialized successfully'
-    }), { status: 200 };
+    });
   } catch (error) {
     console.error('Init error:', error);
     return NextResponse.json({ error: 'Initialization failed' }, { status: 500 });

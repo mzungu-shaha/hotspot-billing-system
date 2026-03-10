@@ -85,8 +85,9 @@ export async function GET(request: NextRequest) {
         transaction_id: p.transaction_id,
         mpesa_receipt: p.mpesa_receipt,
         created_at: p.created_at
-      }))
-    }), { status: 200 };
+      }))},
+      { status: 200 }
+    );
   } catch (error) {
     console.error('Dashboard error:', error);
     return NextResponse.json({ error: 'Failed to fetch dashboard data' }, { status: 500 });

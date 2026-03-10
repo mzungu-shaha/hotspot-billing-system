@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
         email: admin.email,
         is_superadmin: Boolean(admin.is_superadmin)
       }
-    }), { status: 200 };
+    });
   } catch (error) {
     console.error('Login error:', error);
     return NextResponse.json({ error: 'Login failed' }, { status: 500 });

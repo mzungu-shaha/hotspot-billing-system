@@ -153,7 +153,7 @@ export async function POST(request: NextRequest) {
         checkout_request_id: mpesaResult.checkout_request_id,
         transaction_id: transaction_id,
         message: 'Payment initiated. Please check your phone and enter your PIN.'
-      }), { status: 200 };
+      });
     } else {
       // Mark payment as failed
       await query(
@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({
         success: false,
         error: mpesaResult.error_message || 'Payment initiation failed'
-      }), { status: 400 };
+      });
     }
   } catch (error) {
     console.error('Payment error:', error);
@@ -198,7 +198,7 @@ export async function GET(request: NextRequest) {
       status: payment.status,
       amount: Number(payment.amount),
       phone_number: payment.phone_number
-    }), { status: 200 };
+    });
   } catch (error) {
     console.error('Error fetching payment status:', error);
     return NextResponse.json({ error: 'Failed to fetch payment status' }, { status: 500 });

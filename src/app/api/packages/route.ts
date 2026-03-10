@@ -30,8 +30,9 @@ export async function GET() {
         duration_minutes: pkg.duration_minutes,
         mikrotik_profile: pkg.mikrotik_profile,
         is_active: Boolean(pkg.is_active)
-      }))
-    }), { status: 200 };
+      }))},
+      { status: 200 }
+    );
   } catch (error) {
     console.error('Error fetching packages:', error);
     return NextResponse.json({ error: 'Failed to fetch packages' }, { status: 500 });
@@ -93,7 +94,8 @@ export async function POST(request: NextRequest) {
         mikrotik_profile,
         is_active: true
       }
-    }), { status: 201 };
+    }, { status: 201 }
+    );
   } catch (error) {
     console.error('Error creating package:', error);
     return NextResponse.json({ error: 'Failed to create package' }, { status: 500 });
